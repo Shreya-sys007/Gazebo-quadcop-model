@@ -1,0 +1,456 @@
+
+<?xml version="1.0" ?>
+<sdf version="1.9">
+
+  <model name="quadcopter">
+    <static>false</static>
+
+    <link name="base_link">
+
+      <inertial>
+        <mass>1.2</mass>
+        <inertia>
+          <ixx>0.015</ixx>
+          <iyy>0.015</iyy>
+          <izz>0.025</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- Central body -->
+      <visual name="body">
+        <geometry>
+          <box>
+            <size>0.30 0.30 0.08</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="body_collision">
+        <geometry>
+          <box>
+            <size>0.30 0.30 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- Arm 1: Front right -->
+      <visual name="arm_1">
+        <pose>0.17 -0.17 0 0 0 -0.7854</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.035 0.025</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="arm_1_collision">
+        <pose>0.17 -0.17 0 0 0 -0.7854</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.035 0.025</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- Arm 2: Front left -->
+      <visual name="arm_2">
+        <pose>-0.17 -0.17 0 0 0 -2.3562</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.035 0.025</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="arm_2_collision">
+        <pose>-0.17 -0.17 0 0 0 -2.3562</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.035 0.025</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- Arm 3: Rear left -->
+      <visual name="arm_3">
+        <pose>-0.17 0.17 0 0 0 2.3562</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.035 0.025</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="arm_3_collision">
+        <pose>-0.17 0.17 0 0 0 2.3562</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.035 0.025</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- Arm 4: Rear right -->
+      <visual name="arm_4">
+        <pose>0.17 0.17 0 0 0 0.7854</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.035 0.025</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="arm_4_collision">
+        <pose>0.17 0.17 0 0 0 0.7854</pose>
+        <geometry>
+          <box>
+            <size>0.48 0.035 0.025</size>
+          </box>
+        </geometry>
+      </collision>
+
+    </link>
+
+    <!-- MOTOR 1 -->
+    <link name="motor_1">
+
+      <pose>0.34 -0.34 0 0 0 0</pose>
+
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.000057</ixx>
+          <iyy>0.000057</iyy>
+          <izz>0.000081</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <visual name="motor_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+      </visual>
+
+      <collision name="motor_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+    </link>
+
+    <!-- FIXED JOINT: BODY TO MOTOR -->
+    <joint name="motor_1_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>motor_1</child>
+    </joint>
+
+    <!-- PROPELLER 1 -->
+    <link name="propeller_1">
+
+      <pose>0.34 -0.34 0.03 0 0 0</pose>
+
+      <inertial>
+        <mass>0.015</mass>
+        <inertia>
+          <ixx>0.000001</ixx>
+          <iyy>0.000072</iyy>
+          <izz>0.000072</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <visual name="propeller_visual">
+        <geometry>
+          <box>
+            <size>0.24 0.025 0.006</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="propeller_collision">
+        <geometry>
+          <box>
+            <size>0.24 0.025 0.006</size>
+          </box>
+        </geometry>
+      </collision>
+
+    </link>
+
+    <!-- REVOLUTE JOINT: MOTOR TO PROPELLER -->
+    <joint name="propeller_1_joint" type="revolute">
+      <parent>motor_1</parent>
+      <child>propeller_1</child>
+
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>10</effort>
+          <velocity>1000</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- MOTOR 2 -->
+    <link name="motor_2">
+      <pose>-0.34 -0.34 0 0 0 0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.000057</ixx>
+          <iyy>0.000057</iyy>
+          <izz>0.000081</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="motor_2_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>motor_2</child>
+    </joint>
+
+    <!-- MOTOR 3 -->
+    <link name="motor_3">
+      <pose>-0.34 0.34 0 0 0 0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.000057</ixx>
+          <iyy>0.000057</iyy>
+          <izz>0.000081</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="motor_3_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>motor_3</child>
+    </joint>
+
+    <!-- MOTOR 4 -->
+    <link name="motor_4">
+      <pose>0.34 0.34 0 0 0 0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.000057</ixx>
+          <iyy>0.000057</iyy>
+          <izz>0.000081</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>0.045</radius>
+            <length>0.05</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="motor_4_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>motor_4</child>
+    </joint>
+
+    <!-- PROPELLER 2 -->
+    <link name="propeller_2">
+      <pose>-0.34 -0.34 0.03 0 0 0</pose>
+      <inertial>
+        <mass>0.015</mass>
+        <inertia>
+          <ixx>0.000001</ixx>
+          <iyy>0.000072</iyy>
+          <izz>0.000072</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.24 0.025 0.006</size>
+          </box>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.24 0.025 0.006</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="propeller_2_joint" type="revolute">
+      <parent>motor_2</parent>
+      <child>propeller_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>10</effort>
+          <velocity>1000</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- PROPELLER 3 -->
+    <link name="propeller_3">
+      <pose>-0.34 0.34 0.03 0 0 0</pose>
+      <inertial>
+        <mass>0.015</mass>
+        <inertia>
+          <ixx>0.000001</ixx>
+          <iyy>0.000072</iyy>
+          <izz>0.000072</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.24 0.025 0.006</size>
+          </box>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.24 0.025 0.006</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="propeller_3_joint" type="revolute">
+      <parent>motor_3</parent>
+      <child>propeller_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>10</effort>
+          <velocity>1000</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- PROPELLER 4 -->
+    <link name="propeller_4">
+      <pose>0.34 0.34 0.03 0 0 0</pose>
+      <inertial>
+        <mass>0.015</mass>
+        <inertia>
+          <ixx>0.000001</ixx>
+          <iyy>0.000072</iyy>
+          <izz>0.000072</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.24 0.025 0.006</size>
+          </box>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <box>
+            <size>0.24 0.025 0.006</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="propeller_4_joint" type="revolute">
+      <parent>motor_4</parent>
+      <child>propeller_4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1000000</lower>
+          <upper>1000000</upper>
+          <effort>10</effort>
+          <velocity>1000</velocity>
+        </limit>
+      </axis>
+    </joint>
+<plugin filename="gz-sim-joint-controller-system"
+        name="gz::sim::systems::JointController">
+
+    <joint_name>propeller_1_joint</joint_name>
+
+</plugin>
+<plugin filename="gz-sim-joint-controller-system"
+        name="gz::sim::systems::JointController">
+    <joint_name>propeller_2_joint</joint_name>
+</plugin>
+
+<plugin filename="gz-sim-joint-controller-system"
+        name="gz::sim::systems::JointController">
+    <joint_name>propeller_3_joint</joint_name>
+</plugin>
+
+<plugin filename="gz-sim-joint-controller-system"
+        name="gz::sim::systems::JointController">
+    <joint_name>propeller_4_joint</joint_name>
+</plugin>
+  </model>
+</sdf>
